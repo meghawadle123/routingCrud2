@@ -1,0 +1,14 @@
+<div class="card" *ngIf="productObj">
+    <div class="card-body">
+       <p>The product name is {{productObj.productName}} and its item is {{productObj.pstatus}}</p>
+    </div>
+    <div class="card-footer">
+        <button 
+        routerLink="edit"
+        mat-raised-button color="primary" class="mr-2">Edit</button>
+        <button 
+        (click)="onremove()"
+        mat-raised-button color="warn">delete</button>
+
+    </div>
+</div>

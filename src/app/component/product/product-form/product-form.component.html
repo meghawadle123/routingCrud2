@@ -1,0 +1,47 @@
+
+<mat-card>
+    <h2>{{IsinEditMode?'Update product':'Add Product'}}</h2>
+    <form [formGroup]="productForm" (ngSubmit)="onAddproduct()" >
+        <div class="form-group">
+            <label for="productName">Product Name*</label>
+            <input 
+            formControlName="productName"
+            type="text" class="form-control">
+        </div>
+
+         <div class="form-group">
+            <label for="pstatus">Product status*</label>
+            <select 
+            formControlName="pstatus"
+            type="text" class="form-control" id="pstatus">
+
+            <option value="In Progress">In progress</option>
+            <option value="Dispatched">Dispatched</option>
+            <option value="Delivered">Delivered</option>
+            
+            </select>
+        </div>
+
+         <div class="form-group">
+            <label for="canReturn">canReturn*</label>
+            <select 
+            formControlName="canReturn"
+            type="text" class="form-control" id="canReturn">
+
+            <option [ngValue]="1">Yes</option>
+            <option [ngValue]="0">No</option>
+
+            </select>
+        </div>
+
+        <button 
+        *ngIf="!IsinEditMode"
+        mat-raised-button color="primary">Add Product</button>
+        <button
+        (click)="onUpdate()"
+        *ngIf="IsinEditMode"
+        type="button"
+        mat-raised-button color="primary">Update Product</button>
+
+    </form>
+</mat-card>
