@@ -41,20 +41,23 @@ const routes: Routes = [
 
     {
         path: 'users',
-        component: UserDashboardComponent
+        component: UserDashboardComponent,
+        children: [
+            {
+                path: 'addUser',
+                component: UserFormComponent
+            },
+            {
+                path: ':userId',
+                component: SingleUserComponent
+            },
+            {
+                path: ':userId/edit',
+                component: UserFormComponent
+            }
+        ]
     },
-    {
-        path: 'users/addUser',
-        component: UserFormComponent
-    },
-    {
-        path: 'users/:id',
-        component: SingleUserComponent
-    },
-    {
-        path: 'users/:id/edit',
-        component: UserFormComponent
-    },
+
 
 ]
 @NgModule({

@@ -16,6 +16,8 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
+import {MatChipsModule} from '@angular/material/chips';
+
 
 import { GetconfirmComponent } from './component/getconfirm/getconfirm.component';
 import {  ReactiveFormsModule } from '@angular/forms';
@@ -41,6 +43,7 @@ import {  ReactiveFormsModule } from '@angular/forms';
     MatCardModule,
     MatDialogModule,
     MatSnackBarModule,
+    MatChipsModule,
     ReactiveFormsModule
 
   ],

@@ -1,1 +1,31 @@
-<p>user-dashboard works!</p>
+<div class="row">
+    <div class="col-12 mb-4">
+        <button 
+        routerLink="addUser"
+        mat-raised-button color="primary" class="text-right">Add users</button>
+    </div>
+
+    <div class="col-md-4">
+        <ul class="list-group">
+            <li 
+            [routerLink]="[user.userId]"
+            *ngFor="let user of userArr"
+            class="list-group-item">
+
+            {{user.userName}}
+            <small
+            class="badge"
+            [ngClass]="{
+                'badge-success':user.isActive,
+                'badge-danger':!user.isActive
+            }"
+            >{{user.isActive?'Yes':'No '}}</small>
+
+            </li>
+        </ul>
+    </div>
+
+    <div class="col-md-8">
+        <router-outlet></router-outlet>
+    </div>
+</div>
