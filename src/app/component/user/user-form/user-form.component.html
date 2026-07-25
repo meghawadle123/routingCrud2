@@ -1,7 +1,7 @@
 <mat-card>
     <mat-card-content>
         <h3 class="font-weight-bold">{{IsInEditMode?'Update User':'Add User'}}</h3>
-        <form [formGroup]="RegisterForm" (ngSubmit)="OnuserAdd()">
+        <form [formGroup]="registerForm" (ngSubmit)="OnuserAdd()">
             <div class="form-group">
                 <label for="userName">User Name*</label>
                 <input formControlName="userName" type="text" class="form-control">
@@ -66,9 +66,8 @@
             <div class="form-group">
                 <label for="isActive">Is Active*</label>
                 <select formControlName="isActive" type="text" class="form-control">
-                    <option [ngValue]="true">Yes</option>
-                    <option [ngValue]="false">No</option>
-
+                    <option [value]="true">Yes</option>
+                    <option [value]="false">No</option>
                 </select>
             </div>
 

@@ -7,22 +7,32 @@ import { ProductFormComponent } from "./component/product/product-form/product-f
 import { SingleProductComponent } from "./component/product/single-product/single-product.component";
 import { UserFormComponent } from "./component/user/user-form/user-form.component";
 import { SingleUserComponent } from "./component/user/single-user/single-user.component";
+import { AuthComponent } from "./component/auth/auth/auth.component";
+import { AuthGaurd } from "./service/auth.guard";
+import { CanDecativeGaurd } from "./service/canDecative.guard";
+import { UserRoleGaurd } from "./service/userRole.gaurd";
 
 
 const routes: Routes = [
-
-    {
-        path: 'home',
-        component: HomeDashboardComponent
-    },
     {
         path: '',
-        redirectTo: 'home',
-        pathMatch: 'full'
+        component: AuthComponent
+    },
+    {
+        path: 'home',
+        component: HomeDashboardComponent,
+        canActivate: [AuthGaurd,UserRoleGaurd],
+        data:{
+            userRole:['buyer','admin','superAdmin']
+        }
     },
     {
         path: 'products',
         component: ProductDashboardComponent,
+        canActivate: [AuthGaurd,UserRoleGaurd],
+        data:{
+            userRole:['buyer','admin','superAdmin']
+        },
         children: [
             {
                 path: 'addProduct',
@@ -34,7 +44,8 @@ const routes: Routes = [
             },
             {
                 path: ':pid/edit',
-                component: ProductFormComponent
+                component: ProductFormComponent,
+                canDeactivate: [CanDecativeGaurd]
             }
         ]
     },
@@ -42,6 +53,10 @@ const routes: Routes = [
     {
         path: 'users',
         component: UserDashboardComponent,
+        canActivate: [AuthGaurd,UserRoleGaurd],
+        data:{
+            userRole:['buyer','admin','superAdmin']
+        },
         children: [
             {
                 path: 'addUser',
@@ -53,7 +68,8 @@ const routes: Routes = [
             },
             {
                 path: ':userId/edit',
-                component: UserFormComponent
+                component: UserFormComponent,
+                canDeactivate: [CanDecativeGaurd]
             }
         ]
     },

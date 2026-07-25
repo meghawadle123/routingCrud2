@@ -84,4 +84,12 @@ export class ProductFormComponent implements OnInit {
       })
     }
   }
+
+  Deactive(){
+    if(this.productForm.dirty && this.IsinEditMode){
+      let getconfirmvlaue=confirm(`Are You sure?you want to descards the changes`);
+      return getconfirmvlaue;
+    }
+    return true;
+  }
 }

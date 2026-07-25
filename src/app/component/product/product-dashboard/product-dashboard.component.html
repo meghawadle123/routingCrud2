@@ -1,25 +1,21 @@
 <div class="row">
     <div class="col-12 text-right mb-4">
-        <button 
-         routerLink="addProduct"
-        mat-raised-button color="primary">Add products</button>
+        <button routerLink="addProduct" mat-raised-button color="primary">Add products</button>
     </div>
 
     <div class="col-md-4">
         <div class="card">
             <div class="card-body">
                 <ul class="list-group">
-                    <li [routerLink]="product.pid" class="list-group-item" *ngFor="let product of productArr">
+                    <li routerLinkActive="active" [routerLink]="product.pid" class="list-group-item"
+                        *ngFor="let product of productArr">
                         {{product.productName}}
 
-                        <small 
-              class="badge"
-               [ngClass]="{
+                        <small class="badge" [ngClass]="{
                 'badge-primary':product.pstatus==='In Progress',
                 'badge-success':product.pstatus==='Dispatched',
                 'badge-warning':product.pstatus==='Delivered'
-            }"
-              >{{product.pstatus}}</small>
+            }">{{product.pstatus}}</small>
                     </li>
                 </ul>
             </div>

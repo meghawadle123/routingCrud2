@@ -21,6 +21,10 @@ import {MatChipsModule} from '@angular/material/chips';
 
 import { GetconfirmComponent } from './component/getconfirm/getconfirm.component';
 import {  ReactiveFormsModule } from '@angular/forms';
+import {  HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import {  MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { AuthComponent } from './component/auth/auth/auth.component';
+import { spinnerInspector } from './inspectors/spinner.inspector';
 
 @NgModule({
   declarations: [
@@ -33,7 +37,9 @@ import {  ReactiveFormsModule } from '@angular/forms';
     SingleUserComponent,
     UserFormComponent,
     NavbarComponent,
-    GetconfirmComponent
+    GetconfirmComponent,
+    AuthComponent,
+    
   ],
   imports: [
     BrowserModule,
@@ -44,10 +50,15 @@ import {  ReactiveFormsModule } from '@angular/forms';
     MatDialogModule,
     MatSnackBarModule,
     MatChipsModule,
-    ReactiveFormsModule
-
+    ReactiveFormsModule,
+    HttpClientModule,
+    MatProgressSpinnerModule
   ],
-  providers: [],
+  providers: [{
+    provide:HTTP_INTERCEPTORS,
+    useClass:spinnerInspector,
+    multi:true
+  }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

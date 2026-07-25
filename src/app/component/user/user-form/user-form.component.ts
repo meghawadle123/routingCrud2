@@ -11,7 +11,7 @@ import { UsersService } from 'src/app/service/users.service';
   styleUrls: ['./user-form.component.scss']
 })
 export class UserFormComponent implements OnInit {
-  RegisterForm!: FormGroup
+  registerForm!: FormGroup
   IsInEditMode: boolean = false;
 UserId!:string;
 EditUser!:IUser;
@@ -32,7 +32,7 @@ EditUser!:IUser;
   }
 
   createForm() {
-    this.RegisterForm = new FormGroup({
+    this.registerForm = new FormGroup({
       userName: new FormControl(null, [Validators.required]),
       userRole: new FormControl(null, [Validators.required]),
       profileDescription: new FormControl(null, [Validators.required]),
@@ -71,7 +71,7 @@ EditUser!:IUser;
 
   OnuserAdd() {
     let userObj:IUser={
-      ...this.RegisterForm.getRawValue(),
+      ...this.registerForm.getRawValue(),
       userId:Date.now().toString()
     }
     this._userService.onAdduser(userObj).subscribe({
@@ -88,7 +88,7 @@ EditUser!:IUser;
   }
 
   get formcontrols() {
-    return this.RegisterForm.controls;
+    return this.registerForm.controls;
   }
 
   get SkillsArray() {
@@ -131,7 +131,7 @@ EditUser!:IUser;
       this._userService.fetchUserByid(this.UserId).subscribe({
         next:data=>{
           this.EditUser=data;
-          this.RegisterForm.patchValue(this.EditUser);
+          this.registerForm.patchValue(this.EditUser);
           this.SkillsArray.clear();
           this.EditUser.skills.forEach(skill=>{
             let controls=new FormControl(skill,[Validators.required]);
@@ -144,14 +144,23 @@ EditUser!:IUser;
 
   Onupdate(){
     let updated_obj:IUser={
-      ...this.RegisterForm.getRawValue(),
+      ...this.registerForm.getRawValue(),
       userId:this.UserId
     }
     this._userService.onupdate(updated_obj).subscribe({
       next:data=>{
+        this.IsInEditMode=false;
         this._matsnackbar.Opensnckabr(data.msg);
-        this._router.navigate(['users'])
+        this._router.navigate(['users']);
       }
     })
+  }
+
+   Deactive(){
+    if(this.registerForm.dirty && this.IsInEditMode){
+      let getconfirmvlaue=confirm(`Are You sure?you want to descards the changes`);
+      return getconfirmvlaue;
+    }
+    return true;
   }
 }

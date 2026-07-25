@@ -1,13 +1,14 @@
 <div class="row">
-    <div class="col-12 mb-4">
+    <div class="col-12 mb-4 text-right">
         <button 
         routerLink="addUser"
-        mat-raised-button color="primary" class="text-right">Add users</button>
+        mat-raised-button color="primary">Add Users</button>
     </div>
 
     <div class="col-md-4">
         <ul class="list-group">
             <li 
+            routerLinkActive="active"
             [routerLink]="[user.userId]"
             *ngFor="let user of userArr"
             class="list-group-item">
